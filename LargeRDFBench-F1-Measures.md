@@ -6,7 +6,9 @@ Download the Java LargeRDFBench_Util.jar and include into the underlying federat
 Download the LargeRDFBench actual queries results folder and store in your computer.
 You can compute the Precision, Recall, and F1 score by calling the function
 ```
-StatsGenerator.getFscores(String queryAcutalResultsFile,TupleQueryResult res) OR StatsGenerator.getFscores(String queryAcutalResultsFile, ArrayList<String> currentQueryResults).
+StatsGenerator.getFscores(String queryAcutalResultsFile,TupleQueryResult res) 
+OR StatsGenerator.getFscores(String queryAcutalResultsFile, ArrayList<String> currentQueryResults).
+
 ```
 You can retrieve the results missed by federation engine (if any) by calling the function
 '''
