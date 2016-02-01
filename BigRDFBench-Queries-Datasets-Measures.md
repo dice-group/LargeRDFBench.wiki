@@ -71,18 +71,36 @@ A complete list of query features for all of the LargeRDFBench queries can be fo
 Please checkout the BigRDF Utilities source code from SVN link http://bigrdfbench.googlecode.com/svn/trunk/. Set the following required information in the org.aksw.simba.bigrdfbench.util.selectivity class.
 
 ``` 
-static HashMap stmtFilters = new HashMap(); // A hashmap contains triple patter as key corresponding filter clause as value for those triple patterns whose selectivity is depended upon Filter clause. load this map from file /queryfilters/stp.txt (strict format is must, should be done via coding) static HashMap epToResults = new HashMap(); // endpoint url to total number of results. static List endpoints = Arrays.asList( "http://localhost:8890/sparql", "http://localhost:8891/sparql", "http://localhost:8892/sparql", "http://localhost:8893/sparql", "http://localhost:8894/sparql", "http://localhost:8895/sparql", "http://localhost:8896/sparql", "http://localhost:8897/sparql", "http://localhost:8898/sparql", "http://localhost:8899/sparql", "http://localhost:8887/sparql", "http://localhost:8888/sparql", "http://localhost:8889/sparql"
-
+static HashMap stmtFilters = new HashMap(); // A hashmap contains triple patter as key corresponding filter clause as value for those triple patterns whose selectivity is depended upon Filter clause. load this map from file /queryfilters/stp.txt (strict format is must, should be done via coding) 
+static HashMap epToResults = new HashMap(); // endpoint url to total number of results. 
+static List endpoints = Arrays.asList( "http://localhost:8890/sparql", "http://localhost:8891/sparql", 
+"http://localhost:8892/sparql", "http://localhost:8893/sparql", "http://localhost:8894/sparql", 
+"http://localhost:8895/sparql", "http://localhost:8896/sparql", "http://localhost:8897/sparql", 
+"http://localhost:8898/sparql", "http://localhost:8899/sparql", "http://localhost:8887/sparql", 
+"http://localhost:8888/sparql", "http://localhost:8889/sparql"
         );
 private static RepositoryConnection con = null;
+
 ```
 
 Then run the following code.
 
  ```
- loadStatementFilters("../LargeRDFBench-Utilities/queryfilters/stp.txt"); loadEPtoRSfromFile("../LargeRDFBench-Utilities/datasetsizes/sizes.txt"); String inputDir= "../LargeRDFBench-Utilities/queries/"; File folder = new File(inputDir); File[] listOfFiles = folder.listFiles(); long count = 1; for (File qryFile : listOfFiles) { 
-BufferedReader br = new BufferedReader(new FileReader(inputDir+qryFile.getName())); String line; String queryStr=""; while ((line = br.readLine()) != null) { queryStr= queryStr+" "+line; } br.close();
-
+ loadStatementFilters("../LargeRDFBench-Utilities/queryfilters/stp.txt"); 
+loadEPtoRSfromFile("../LargeRDFBench-Utilities/datasetsizes/sizes.txt"); 
+String inputDir= "../LargeRDFBench-Utilities/queries/"; 
+File folder = new File(inputDir);
+ File[] listOfFiles = folder.listFiles(); 
+long count = 1;
+ for (File qryFile : listOfFiles) { 
+BufferedReader br = new BufferedReader(new FileReader(inputDir+qryFile.getName()));
+ String line; 
+String queryStr=""; 
+while ((line = br.readLine()) != null) 
+{ 
+queryStr= queryStr+" "+line; 
+} 
+br.close();
     System.out.println("-----\n"+count+ ": "+qryFile.getName()+" Query: " + queryStr);
          printQueryStats(queryStr,qryFile.getName());
          count++;
