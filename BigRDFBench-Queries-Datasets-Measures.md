@@ -68,7 +68,7 @@ A complete list of query features for all of the LargeRDFBench queries can be fo
 
 ###Triple Patterns Selectivities
 
-Please checkout the BigRDF Utilities source code from SVN link http://bigrdfbench.googlecode.com/svn/trunk/. Set the following required information in the org.aksw.simba.bigrdfbench.util.selectivity class.
+Please checkout the BigRDF Utilities source code from https://github.com/saleem-muhammad/LargeRDFBench. Set the following required information in the org.aksw.simba.bigrdfbench.util.selectivity class.
 
 ``` 
 static HashMap stmtFilters = new HashMap(); // A hashmap contains triple patter as key corresponding filter clause as value for those triple patterns whose selectivity is depended upon Filter clause. load this map from file /queryfilters/stp.txt (strict format is must, should be done via coding) 
