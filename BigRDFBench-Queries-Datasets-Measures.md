@@ -1,4 +1,4 @@
-For all of the given dataset and query features, you first need to download the Java LargeRDFBench_Util.jar and include into the java project. The complete source code for this tool can also be checkout from SVN link http://bigrdfbench.googlecode.com/svn/trunk/.
+For all of the given dataset and query features, you first need to download the Java LargeRDFBench_Util.jar and include into the java project. The complete source code for this tool can also be checkout from SVN link https://github.com/saleem-muhammad/LargeRDFBench.
 
 ###Dataset Structuredness
 
@@ -28,7 +28,7 @@ Overall Structuredness or Coherence: 0.506684470477653
 
 The details about coverage and weighted coverage can be found in Duan et al. paper. The complete structuredness and type coverage results for all of the LargeRDFBench datasets is given [here](http://goo.gl/XpSSPN)
 
-Query Features
+###Query Features
 
 Please first read LargeRDFBench paper to understand these query features.
 
@@ -49,8 +49,10 @@ for (File qryFile : listOfFiles)
   } 
 br.close(); 
 System.out.println("--------\n"+count+ ": "+qryFile.getName()+" Query: " + queryStr); QueryStatistics.printQueryStats(queryStr,qryFile.getName()); count++; }
+
 ```
 A sample output is given below
+
  ``` 
 25: S2 Query: SELECT ?party ?page WHERE { http://dbpedia.org/resource/Barack_Obama http://dbpedia.org/ontology/party ?party . ?x http://data.nytimes.com/elements/topicPage ?page . ?x http://www.w3.org/2002/07/owl#sameAs http://dbpedia.org/resource/Barack_Obama . } 
 Basic Graph Patterns (BGPs): 1 Triple Patterns: 3 Total Vertices:7 ==> [x, page, http://www.w3.org/2002/07/owl#sameAs, http://dbpedia.org/ontology/party, http://data.nytimes.com/elements/topicPage, http://dbpedia.org/resource/Barack_Obama, party] Join Vertices: 2 ==> [x, http://dbpedia.org/resource/Barack_Obama] Join Vertices to Total Vertices ratio: 0.2857142857142857 x Join Vertex Degree: 2, Join Vertex Type: Star http://dbpedia.org/resource/Barack_Obama Join Vertex Degree: 2, Join Vertex Type: path
@@ -75,7 +77,10 @@ static HashMap stmtFilters = new HashMap(); // A hashmap contains triple patter 
 private static RepositoryConnection con = null;
 ```
 
-Then run the following code. ``` loadStatementFilters("../LargeRDFBench-Utilities/queryfilters/stp.txt"); loadEPtoRSfromFile("../LargeRDFBench-Utilities/datasetsizes/sizes.txt"); String inputDir= "../LargeRDFBench-Utilities/queries/"; File folder = new File(inputDir); File[] listOfFiles = folder.listFiles(); long count = 1; for (File qryFile : listOfFiles) { 
+Then run the following code.
+
+ ```
+ loadStatementFilters("../LargeRDFBench-Utilities/queryfilters/stp.txt"); loadEPtoRSfromFile("../LargeRDFBench-Utilities/datasetsizes/sizes.txt"); String inputDir= "../LargeRDFBench-Utilities/queries/"; File folder = new File(inputDir); File[] listOfFiles = folder.listFiles(); long count = 1; for (File qryFile : listOfFiles) { 
 BufferedReader br = new BufferedReader(new FileReader(inputDir+qryFile.getName())); String line; String queryStr=""; while ((line = br.readLine()) != null) { queryStr= queryStr+" "+line; } br.close();
 
     System.out.println("-----\n"+count+ ": "+qryFile.getName()+" Query: " + queryStr);
@@ -96,5 +101,6 @@ Triple pattern: ?subject http://www.w3.org/2002/07/owl#sameAs http://dbpedia.org
 Triple pattern: ?subject ?predicate ?object, for all endpoints Selectivity: 1.0 Average (across all datasets) Triple pattern selectivity: 1.0
 
 Mean query selectivity (average of of the mean triple pattern selectivities): 0.33333492676463816 Query Selectivities standard deviation: 0.5773488892379413 Triple Patterns: 3 
+
 ``` 
 The mean triple pattern selectivities along with complete details, for all of the LargeRDFBench queries can be found [here](http://goo.gl/fDNXj9)
