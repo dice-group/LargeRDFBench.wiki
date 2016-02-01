@@ -8,7 +8,8 @@ You can compute the Precision, Recall, and F1 score by calling the function
 
 ```
 StatsGenerator.getFscores(String queryAcutalResultsFile,TupleQueryResult res) 
-OR StatsGenerator.getFscores(String queryAcutalResultsFile, ArrayList<String> currentQueryResults).
+OR 
+StatsGenerator.getFscores(String queryAcutalResultsFile, ArrayList<String> currentQueryResults).
 
 ```
 
