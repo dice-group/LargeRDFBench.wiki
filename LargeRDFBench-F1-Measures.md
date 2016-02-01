@@ -5,15 +5,19 @@ This page provides details about how one can use the LargeRDFBench java utility 
 Download the Java LargeRDFBench_Util.jar and include into the underlying federation engine jar libraries. The complete source code for this tool can also be checkout from SVN link http://bigrdfbench.googlecode.com/svn/trunk/.
 Download the LargeRDFBench actual queries results folder and store in your computer.
 You can compute the Precision, Recall, and F1 score by calling the function
+
 ```
 StatsGenerator.getFscores(String queryAcutalResultsFile,TupleQueryResult res) 
 OR StatsGenerator.getFscores(String queryAcutalResultsFile, ArrayList<String> currentQueryResults).
 
 ```
+
 You can retrieve the results missed by federation engine (if any) by calling the function
-'''
+
+```
 StatsGenerator.getMissingResults(String queryAcutalResultsFile,TupleQueryResult res) OR StatsGenerator.getMissingResults(String queryAcutalResultsFile, ArrayList<String> currentQueryResults).
-'''
+
+```
 A sample code (FedX based) for retrieving the Precision, Recall and F1 scores of LargeRDFBench query no S2 is given below.
 
 ``` 
