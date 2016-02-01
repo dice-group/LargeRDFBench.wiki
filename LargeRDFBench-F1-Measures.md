@@ -2,7 +2,7 @@ This page provides details about how one can use the LargeRDFBench java utility 
 
 ###Using with LargeRDFBench
 
-Download the Java LargeRDFBench_Util.jar and include into the underlying federation engine jar libraries. The complete source code for this tool can also be checkout from SVN link http://bigrdfbench.googlecode.com/svn/trunk/.
+Download the Java LargeRDFBench_Util.jar and include into the underlying federation engine jar libraries. The complete source code for this tool can also be checkout from  https://github.com/saleem-muhammad/LargeRDFBench.
 Download the LargeRDFBench actual queries results folder and store in your computer.
 You can compute the Precision, Recall, and F1 score by calling the function
 
