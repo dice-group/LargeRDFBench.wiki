@@ -16,7 +16,9 @@ StatsGenerator.getFscores(String queryAcutalResultsFile, ArrayList<String> curre
 You can retrieve the results missed by federation engine (if any) by calling the function
 
 ```
-StatsGenerator.getMissingResults(String queryAcutalResultsFile,TupleQueryResult res) OR StatsGenerator.getMissingResults(String queryAcutalResultsFile, ArrayList<String> currentQueryResults).
+StatsGenerator.getMissingResults(String queryAcutalResultsFile,TupleQueryResult res) 
+OR
+ StatsGenerator.getMissingResults(String queryAcutalResultsFile, ArrayList<String> currentQueryResults).
 
 ```
 A sample code (FedX based) for retrieving the Precision, Recall and F1 scores of LargeRDFBench query no S2 is given below.
